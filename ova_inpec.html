@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="description" content="OVA INPEC – Capacitación en Derechos Humanos 2026">
+<meta property="og:title" content="OVA INPEC · Derechos Humanos 2026">
+<meta property="og:description" content="Módulo interactivo de capacitación en Derechos Humanos para el personal INPEC.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0C1B33">
+<title>OVA INPEC · Derechos Humanos 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="lib/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a href="#main-content" class="skip">Saltar al contenido principal</a>
+
+<!-- PANEL DE ACCESIBILIDAD -->
+<div class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Panel de accesibilidad">
+  <button class="a11y-toggle" onclick="toggleA11y()" aria-expanded="false" aria-controls="a11y-panel" aria-label="Panel de accesibilidad">♿</button>
+  <div class="a11y-title">// ACCESIBILIDAD</div>
+
+  <div class="a11y-section">
+    <div class="a11y-section-label">Tamaño de texto</div>
+    <div class="a11y-btns">
+      <button class="a11y-btn selected" onclick="setFontSize('normal',this)">A</button>
+      <button class="a11y-btn" onclick="setFontSize('lg',this)">A+</button>
+      <button class="a11y-btn" onclick="setFontSize('xl',this)">A++</button>
+    </div>
+  </div>
+  <div class="a11y-section">
+    <div class="a11y-toggle-row">
+      <span class="a11y-toggle-label">Alto contraste</span>
+      <div class="switch" id="sw-contrast" onclick="toggleSwitch(this,'high-contrast')" role="switch" aria-checked="false" tabindex="0" aria-label="Alto contraste"></div>
+    </div>
+    <div class="a11y-toggle-row">
+      <span class="a11y-toggle-label">Subrayar enlaces</span>
+      <div class="switch" id="sw-links" onclick="toggleUnderline(this)" role="switch" aria-checked="false" tabindex="0" aria-label="Subrayar enlaces"></div>
+    </div>
+    <div class="a11y-toggle-row">
+      <span class="a11y-toggle-label">Reducir movimiento</span>
+      <div class="switch" id="sw-motion" onclick="toggleMotion(this)" role="switch" aria-checked="false" tabindex="0" aria-label="Reducir movimiento"></div>
+    </div>
+  </div>
+  <div class="a11y-section">
+    <div class="a11y-section-label">Subtítulos en video</div>
+    <div class="a11y-btns">
+      <button class="a11y-btn selected" onclick="setCaptions('on',this)">Activados</button>
+      <button class="a11y-btn" onclick="setCaptions('off',this)">Desactivados</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE REGION PARA LECTORES DE PANTALLA -->
+<div role="status" aria-live="polite" aria-atomic="true" class="sr-only" id="live-region"></div>
+<div role="alert" aria-live="assertive" aria-atomic="true" class="sr-only" id="alert-region"></div>
+
+<!-- PERSONAJE INTERACTIVO -->
+<div id="alejandra-guia" class="alejandra-guia">
+  <div class="alejandra-bubble" id="alejandra-msg">
+    ¡Hola! Soy Alejandra. Ingresa tus datos para comenzar.
+  </div>
+  <img src="img/alejandra_guia.png" alt="Alejandra, tu guía virtual" class="alejandra-img" onerror="this.src='img/alejandra.png'">
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANTALLA 1: LOGIN
+     ═══════════════════════════════════════════ -->
+<div id="screen-login" class="screen active" role="main">
+  <div class="login-card" role="form" aria-labelledby="login-title">
+    <div class="login-emblem">
+      <div class="login-escudo" aria-hidden="true">🏛️</div>
+      <div class="login-inst">INPEC · Capacitación Institucional</div>
+      <h1 class="login-title" id="login-title">Derechos<br>Humanos</h1>
+      <p class="login-sub">Objeto Virtual de Aprendizaje · 2026</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="user-input">Nombre completo</label>
+      <input class="form-input" type="text" id="user-input"
+        placeholder="Ingrese su nombre completo" autocomplete="name"
+        aria-required="true" aria-describedby="user-hint">
+      <span class="sr-only" id="user-hint">Ingrese su nombre completo</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="pass-input">Número de cédula</label>
+      <input class="form-input" type="text" id="pass-input"
+        placeholder="Ingrese su cédula" autocomplete="off"
+        inputmode="numeric" aria-required="true">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()" id="login-btn">▶ &nbsp;Ingresar al Curso</button>
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">🏛️</div>
+        <div class="footer-info">
+          <div class="footer-title">INPEC · SISTEMA OVA</div>
+          <div class="footer-copy">© 2026 Escuela Penitenciaria Nacional</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-link-group"><strong>Soporte</strong><a href="#">Ayuda Técnica</a></div>
+        <div class="footer-link-group"><strong>Legal</strong><a href="#">Privacidad</a></div>
+        <div class="footer-link-group"><strong>Accesibilidad</strong><a href="#" onclick="toggleA11y();return false">Panel A11y</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR (compartida)
+     ═══════════════════════════════════════════ -->
+<template id="tpl-nav">
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+    <div class="nav-logo">
+      <div class="nav-badge" aria-hidden="true">🏛️</div>
+      <span>OVA · INPEC</span>
+    </div>
+    <div class="nav-progress-wrap" aria-label="Progreso del curso">
+      <div class="nav-progress-label">
+        <span>Progreso general</span>
+        <span id="nav-pct-label">0%</span>
+      </div>
+      <div class="nav-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del curso">
+        <div class="nav-progress-fill" id="nav-progress-fill"></div>
+      </div>
+    </div>
+    <div class="nav-a11y">
+      <button class="nav-btn" onclick="goTo('screen-dashboard')" aria-label="Ir al inicio" title="Ir al inicio">🏠</button>
+      <button class="nav-btn" onclick="toggleA11y()" aria-label="Accesibilidad" title="Opciones de accesibilidad">♿</button>
+      <button class="nav-btn" onclick="doLogout()" aria-label="Cerrar sesión" title="Cerrar sesión">⏻</button>
+    </div>
+  </nav>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PANTALLA 2: DASHBOARD
+     ═══════════════════════════════════════════ -->
+<div id="screen-dashboard" class="screen" role="main">
+  <div id="nav-dashboard"></div>
+  <div class="main" id="main-content">
+
+    <div class="dash-welcome">
+      <div>
+        <div class="dash-greet">// Bienvenido de nuevo</div>
+        <h1 class="dash-name" id="dash-username">Carlos García</h1>
+        <p class="dash-meta">Guardia Penitenciario · Regional Central · INPEC</p>
+      </div>
+      <div class="dash-cert" role="figure" aria-label="Estado de certificación">
+        <div class="dash-cert-icon" aria-hidden="true">🏆</div>
+        <div>
+          <div class="dash-cert-label">Certificado</div>
+          <div class="dash-cert-val" id="cert-status">Pendiente</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row" role="list" aria-label="Estadísticas del curso">
+      <div class="stat-chip" role="listitem">
+        <div class="stat-n" id="stat-completed">0</div>
+        <div class="stat-l">Módulos completados</div>
+      </div>
+      <div class="stat-chip" role="listitem">
+        <div class="stat-n">3</div>
+        <div class="stat-l">Módulos totales</div>
+      </div>
+      <div class="stat-chip" role="listitem">
+        <div class="stat-n">40h</div>
+        <div class="stat-l">Duración total</div>
+      </div>
+      <div class="stat-chip" role="listitem">
+        <div class="stat-n" id="stat-score">—</div>
+        <div class="stat-l">Puntaje promedio</div>
+      </div>
+    </div>
+
+    <!-- Instructor -->
+    <div class="instructor-banner" role="complementary" aria-label="Mensaje de bienvenida del instructor">
+      <div class="instr-avatar" aria-hidden="true">
+        <img src="img/alejandra_logo.png" alt="Instructora Alejandra Torres">
+      </div>
+      <div>
+        <div class="instr-name">ALEJANDRA TORRES VEGA · Instructora Virtual</div>
+        <div class="instr-bubble">
+          "Bienvenido al programa de capacitación en Derechos Humanos del INPEC. Este curso
+          fortalecerá sus competencias institucionales y su compromiso con la dignidad humana.
+          Comience cuando esté listo — su progreso se guarda automáticamente."
+        </div>
+      </div>
+    </div>
+
+    <h2 class="modules-title">Módulos de Aprendizaje</h2>
+
+    <div class="mod-grid" role="list" aria-label="Módulos del curso">
+      <!-- MÓDULO 1 -->
+      <article class="mod-card" id="mod1-card" role="listitem" onclick="startModule(1)" tabindex="0"
+        aria-label="Módulo 1: Derechos Humanos en el contexto penitenciario. Disponible.">
+        <div class="mod-top">
+          <div class="mod-num">// MÓDULO 01 · 12 horas</div>
+          <span class="mod-icon" aria-hidden="true">⚖️</span>
+          <h3 class="mod-name">Derechos Humanos en el Contexto Penitenciario</h3>
+          <p class="mod-desc">Marco normativo, derechos fundamentales de personas privadas de libertad y obligaciones del funcionario INPEC.</p>
+        </div>
+        <div class="mod-bottom">
+          <div class="mod-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="mod-progress-fill" id="m1-prog" style="width:0%"></div>
+          </div>
+          <span class="mod-pct" id="m1-pct">0%</span>
+          <span class="mod-status active" id="m1-status">Iniciar →</span>
+        </div>
+      </article>
+
+      <!-- MÓDULO 2 -->
+      <article class="mod-card locked" id="mod2-card" role="listitem" onclick="startModule(2)" tabindex="0"
+        aria-label="Módulo 2: Uso adecuado de la fuerza. Bloqueado hasta completar Módulo 1.">
+        <div class="mod-lock" aria-hidden="true">🔒</div>
+        <div class="mod-top">
+          <div class="mod-num">// MÓDULO 02 · 16 horas</div>
+          <span class="mod-icon" aria-hidden="true">🛡️</span>
+          <h3 class="mod-name">Uso Adecuado de la Fuerza</h3>
+          <p class="mod-desc">Principios de legalidad, necesidad y proporcionalidad. Protocolos de actuación y documentación de incidentes.</p>
+        </div>
+        <div class="mod-bottom">
+          <div class="mod-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="mod-progress-fill" id="m2-prog" style="width:0%"></div>
+          </div>
+          <span class="mod-pct" id="m2-pct">0%</span>
+          <span class="mod-status locked" id="m2-status">Bloqueado</span>
+        </div>
+      </article>
+
+      <!-- MÓDULO 3 -->
+      <article class="mod-card locked" id="mod3-card" role="listitem" onclick="startModule(3)" tabindex="0"
+        aria-label="Módulo 3: Procedimientos institucionales. Bloqueado hasta completar Módulo 2.">
+        <div class="mod-lock" aria-hidden="true">🔒</div>
+        <div class="mod-top">
+          <div class="mod-num">// MÓDULO 03 · 12 horas</div>
+          <span class="mod-icon" aria-hidden="true">📋</span>
+          <h3 class="mod-name">Procedimientos Institucionales</h3>
+          <p class="mod-desc">Protocolos INPEC, gestión de PQRS, coordinación interinstitucional y ética del servidor público penitenciario.</p>
+        </div>
+        <div class="mod-bottom">
+          <div class="mod-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="mod-progress-fill" id="m3-prog" style="width:0%"></div>
+          </div>
+          <span class="mod-pct" id="m3-pct">0%</span>
+          <span class="mod-status locked" id="m3-status">Bloqueado</span>
+        </div>
+      </article>
+    </div>
+
+  </div><!-- /main -->
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANTALLA 3: MÓDULO (CONTENIDO)
+     ═══════════════════════════════════════════ -->
+<div id="screen-module" class="screen">
+  <div id="nav-module"></div>
+
+  <div class="module-layout" id="main-content">
+    <!-- SIDEBAR -->
+    <nav class="sidebar" aria-label="Unidades del módulo" id="module-sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-mod-label" id="sb-mod-label">MÓDULO 01</div>
+        <div class="sidebar-mod-title" id="sb-mod-title">Derechos Humanos</div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <ul class="sidebar-nav" id="sidebar-nav" role="list"></ul>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <div class="content-area" id="content-area">
+
+      <!-- ── CONTENIDO M1: UNIDAD 1.1 ── -->
+      <div class="content-section" id="cs-1-1">
+        <div class="breadcrumb" aria-label="Ubicación actual">Módulo 1 › <span>1.1 Introducción</span></div>
+        <div class="unit-eyebrow">// Unidad 1.1</div>
+        <h2 class="unit-title">Derechos Humanos en el Contexto Penitenciario</h2>
+        <div class="unit-meta">
+          <span class="unit-tag tag-gold">12 horas</span>
+          <span class="unit-tag tag-teal">Marco normativo</span>
+          <span class="unit-tag tag-blue">DUA · Actualizado 2026</span>
+        </div>
+
+        <!-- Video M1 - Enlace directo a YouTube -->
+        <figure style="margin-bottom: 1.5rem; border-radius: var(--r-xl); overflow: hidden; border: 1px solid rgba(212,160,23,0.4);">
+          <div style="position: relative;">
+            <img src="img/inpec_video_banner.png" alt="Derechos Humanos - Video educativo INPEC" style="width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover;">
+            <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.42); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+              <a href="https://youtu.be/3joPxiHLWN0" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube: ¿Qué son los Derechos Humanos?" style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-decoration: none; cursor: pointer;">
+                <div style="width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--c-gold), #a87b0c); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #000; box-shadow: 0 0 28px rgba(212,160,23,0.7); padding-left: 5px; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">▶</div>
+                <span style="font-family: var(--f-mono); font-size: 0.85rem; font-weight: 700; color: var(--c-white); background: rgba(11,26,50,0.92); padding: 0.55rem 1.4rem; border-radius: var(--r-full); border: 1px solid var(--c-gold); letter-spacing: 0.05em; box-shadow: 0 4px 15px rgba(0,0,0,0.6);">🎬 VER EN YOUTUBE</span>
+              </a>
+            </div>
+          </div>
+          <figcaption style="background: rgba(11,26,50,0.95); color: rgba(255,255,255,0.75); font-size: 0.75rem; padding: 0.6rem 1rem; text-align: left; border-top: 1px solid rgba(212,160,23,0.3); font-family: var(--f-body); line-height: 1.4;">
+            <strong>Citación APA:</strong> INPEC Colombia. (2026). <em>¿Qué son los DERECHOS HUMANOS y cuáles son? - Historia y características</em> [Archivo de vídeo]. YouTube. Recuperado de <a href="https://youtu.be/3joPxiHLWN0" style="color: var(--c-gold); text-decoration: none;">https://youtu.be/3joPxiHLWN0</a>
+          </figcaption>
+        </figure>
+
+        <!-- Transcripción / Descripción del Video -->
+        <details open style="margin-bottom:1.5rem;background:rgba(27,58,107,.15);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:1rem 1.25rem">
+          <summary style="cursor:pointer;font-weight:700;font-size:.9rem;color:var(--c-gold)">📝 Descripción y Resumen del Video</summary>
+          <div style="margin-top:.75rem;font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.85)">
+            <p><strong>Título:</strong> <em>¿Qué son los DERECHOS HUMANOS y cuáles son? - Historia y características</em></p>
+            <p style="margin-top:0.5rem"><strong>Resumen Ejecutivo:</strong> Este video educativo explica el origen, fundamento y pilares esenciales de los Derechos Humanos, sirviendo como introducción teórica clave para el personal del INPEC.</p>
+            <p style="margin-top:0.5rem"><strong>Puntos Clave Explicados en el Video:</strong></p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+              <li><strong>Concepto Fundamental:</strong> Garantías inherentes a todos los seres humanos por el solo hecho de existir, sin distinción de género, nacionalidad, origen ni condición.</li>
+              <li><strong>Evolución Histórica:</strong> Antecedentes globales y consolidación tras la Declaración Universal de los Derechos Humanos (ONU, 1948).</li>
+              <li><strong>Principales Características:</strong>
+                <ul>
+                  <li><strong>Universales:</strong> Aplican a todas las personas en cualquier lugar del mundo.</li>
+                  <li><strong>Inalienables:</strong> No se pueden quitar, ceder, vender ni renunciar.</li>
+                  <li><strong>Indivisibles e Interdependientes:</strong> Todos tienen la misma dignidad y el cumplimiento de uno depende del respeto a los demás.</li>
+                </ul>
+              </li>
+              <li><strong>Aplicación Penitenciaria:</strong> Refuerza el principio de que la privación de libertad únicamente restringe la locomoción, manteniendo intactos la dignidad humana y los demás derechos fundamentales.</li>
+            </ul>
+            <p><em>* Recuerda tomar apuntes de estos conceptos clave, ya que serán evaluados en el Quiz del Módulo 1.</em></p>
+          </div>
+        </details>
+
+        <div class="content-body">
+          <h3>¿Qué son los Derechos Humanos en el contexto penitenciario?</h3>
+          <p>Los derechos humanos son atributos inherentes a todos los seres humanos, sin distinción alguna. En el contexto penitenciario colombiano, esto significa que la privación de la libertad <strong>no elimina ni suspende</strong> los derechos fundamentales de las personas recluidas.</p>
+
+          <div class="callout callout-warn">
+            <div class="callout-icon" aria-hidden="true">⚖️</div>
+            <div class="callout-body">
+              <div class="callout-title">Principio fundamental</div>
+              <div class="callout-text">La privación de libertad es una restricción al derecho de locomoción. <strong>Solo ese derecho.</strong> Los demás derechos permanecen intactos y el Estado, a través del INPEC, tiene la obligación de garantizarlos.</div>
+            </div>
+          </div>
+
+          <h4>Marco normativo aplicable</h4>
+          <ul>
+            <li><strong>Constitución Política de Colombia 1991:</strong> Arts. 1, 5, 12, 13, 29, 34, 228</li>
+            <li><strong>Ley 65 de 1993:</strong> Código Penitenciario y Carcelario</li>
+            <li><strong>Ley 1709 de 2014:</strong> Reforma al sistema penitenciario</li>
+            <li><strong>PIDCP (Ley 74/1968):</strong> Pacto Internacional de Derechos Civiles y Políticos</li>
+            <li><strong>Convención Americana sobre DDHH:</strong> Ley 16 de 1972</li>
+            <li><strong>Reglas Mandela (2015):</strong> Reglas mínimas de la ONU para el tratamiento de reclusos</li>
+            <li><strong>Convención ONU contra la Tortura:</strong> Ley 70 de 1986</li>
+          </ul>
+
+          <h3>Derechos que permanecen bajo privación de libertad</h3>
+          <p>Los siguientes derechos <strong>no pueden ser restringidos</strong> bajo ninguna circunstancia:</p>
+        </div>
+
+        <!-- INFOGRAFÍA: Derechos -->
+        <div class="infografia" role="figure" aria-label="Infografía: Derechos que permanecen bajo privación de libertad">
+          <div class="info-title">Derechos Inalienables en el Sistema Penitenciario</div>
+          <div class="info-grid" role="list">
+            <div class="info-item" role="listitem" tabindex="0">
+              <div class="info-item-icon" aria-hidden="true">❤️</div>
+              <div class="info-item-label">Derecho a la Vida</div>
+              <div class="info-item-val">Art. 11 C.P.</div>
+            </div>
+            <div class="info-item" role="listitem" tabindex="0">
+              <div class="info-item-icon" aria-hidden="true">🛡️</div>
+              <div class="info-item-label">Integridad Personal</div>
+              <div class="info-item-val">Art. 12 C.P.</div>
+            </div>
+            <div class="info-item" role="listitem" tabindex="0">
+              <div class="info-item-icon" aria-hidden="true">🏥</div>
+              <div class="info-item-label">Derecho a la Salud</div>
+              <div class="info-item-val">Art. 49 C.P.</div>
+            </div>
+            <div class="info-item" role="listitem" tabindex="0">
+              <div class="info-item-icon" aria-hidden="true">⚖️</div>
+              <div class="info-item-label">Debido Proceso</div>
+              <div class="info-item-val">Art. 29 C.P.</div>
+            </div>
+            <div class="info-item" role="listitem" tabindex="0">
+              <div class="info-item-icon" aria-hidden="true">🌟</div>
+              <div class="info-item-label">Dignidad Humana</div>
+              <div class="info-item-val">Art. 1 C.P.</div>
+            </div>
+            <div class="info-item" role="listitem" tabindex="0">
+              <div class="info-item-icon" aria-hidden="true">📚</div>
+              <div class="info-item-label">Educación y Trabajo</div>
+              <div class="info-item-val">Arts. 26, 67 C.P.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-body">
+          <div class="callout callout-tip">
+            <div class="callout-icon" aria-hidden="true">💡</div>
+            <div class="callout-body">
+              <div class="callout-title">Caso práctico — Luis Hernández</div>
+              <div class="callout-text">Luis, PPL del patio 3, presenta fiebre alta y dificultad para respirar. Lleva 6 horas sin recibir atención médica. <strong>Como funcionario INPEC, tiene obligación legal inmediata de garantizar atención médica.</strong> La demora injustificada puede configurar una violación al derecho a la salud y tratos crueles (Art. 12 C.P., Reglas Mandela 24-35).</div>
+            </div>
+          </div>
+
+          <h3>Obligaciones del funcionario INPEC</h3>
+          <ul>
+            <li>Garantizar la integridad física y psicológica de las PPL</li>
+            <li>Reportar inmediatamente cualquier situación de riesgo para la vida</li>
+            <li>Denunciar actos de tortura, malos tratos o abusos cometidos por compañeros</li>
+            <li>Facilitar el acceso a servicios de salud, educación y trabajo</li>
+            <li>Respetar y hacer respetar el derecho al debido proceso</li>
+            <li>Garantizar comunicación con familiares y abogados</li>
+            <li>Documentar correctamente incidentes y novedades</li>
+          </ul>
+        </div>
+
+        <div class="content-nav" role="navigation" aria-label="Navegación de unidad">
+          <button class="content-prev" onclick="goTo('screen-dashboard')" aria-label="Volver al inicio">← Inicio</button>
+          <button class="content-next" onclick="nextSection('1-1','1-2')" aria-label="Siguiente unidad">Marco normativo →</button>
+        </div>
+      </div><!-- /cs-1-1 -->
+
+      <!-- ── CONTENIDO M1: UNIDAD 1.2 ── -->
+      <div class="content-section" id="cs-1-2">
+        <div class="breadcrumb">Módulo 1 › <span>1.2 Violaciones vs Restricciones</span></div>
+        <div class="unit-eyebrow">// Unidad 1.2</div>
+        <h2 class="unit-title">Restricción Legítima vs. Violación de Derechos</h2>
+        <div class="unit-meta">
+          <span class="unit-tag tag-gold">Conceptos clave</span>
+          <span class="unit-tag tag-teal">Análisis de casos</span>
+        </div>
+
+        <div class="content-body">
+          <h3>¿Cuándo es legítima una restricción?</h3>
+          <p>Una restricción de derechos en el contexto penitenciario es legítima cuando cumple <strong>simultáneamente</strong> los siguientes tres criterios:</p>
+
+          <div class="callout callout-info" style="margin-bottom:.75rem">
+            <div class="callout-icon" aria-hidden="true">📜</div>
+            <div class="callout-body">
+              <div class="callout-title">1. Legalidad</div>
+              <div class="callout-text">Debe estar prevista en una ley (no en circulares, órdenes verbales o criterios personales). La Ley 65/93 y la Ley 1709/14 son el marco.</div>
+            </div>
+          </div>
+          <div class="callout callout-info" style="margin-bottom:.75rem">
+            <div class="callout-icon" aria-hidden="true">⚖️</div>
+            <div class="callout-body">
+              <div class="callout-title">2. Necesidad</div>
+              <div class="callout-text">Debe ser indispensable para alcanzar el fin legítimo (seguridad, orden, resocialización). Si existe una medida menos restrictiva, debe preferirse.</div>
+            </div>
+          </div>
+          <div class="callout callout-info">
+            <div class="callout-icon" aria-hidden="true">🎯</div>
+            <div class="callout-body">
+              <div class="callout-title">3. Proporcionalidad</div>
+              <div class="callout-text">El grado de restricción debe ser proporcional a la gravedad del riesgo. La medida no puede ser excesiva ni causar un daño mayor al que se intenta prevenir.</div>
+            </div>
+          </div>
+
+          <h4>Ejemplos de restricciones legítimas</h4>
+          <ul>
+            <li>Requisas corporales para prevenir ingreso de armas o drogas (con protocolo)</li>
+            <li>Restricción de visitas en situaciones excepcionales de orden público</li>
+            <li>Clasificación de internos por nivel de peligrosidad y tipo de delito</li>
+            <li>Uso de grilletes durante traslados de alto riesgo</li>
+          </ul>
+
+          <h4>Ejemplos de violaciones inaceptables</h4>
+          <ul>
+            <li>Golpear o insultar a un interno como "castigo" o "disciplina"</li>
+            <li>Negar atención médica urgente como represalia</li>
+            <li>Incomunicación prolongada sin orden judicial</li>
+            <li>Hacinamiento en condiciones que atentan contra la dignidad</li>
+            <li>Prohibición arbitraria de visitas familiares sin justificación legal</li>
+          </ul>
+        </div>
+
+        <div class="content-nav">
+          <button class="content-prev" onclick="prevSection('1-2','1-1')" aria-label="Anterior">← Anterior</button>
+          <button class="content-next" onclick="goToActivity(1)" aria-label="Ir a la actividad práctica">Actividad práctica →</button>
+        </div>
+      </div><!-- /cs-1-2 -->
+
+      <!-- ── CONTENIDO M2: UNIDAD 2.1 ── -->
+      <div class="content-section" id="cs-2-1">
+        <div class="breadcrumb">Módulo 2 › <span>2.1 Principios del Uso de la Fuerza</span></div>
+        <div class="unit-eyebrow">// Unidad 2.1</div>
+        <h2 class="unit-title">Principios del Uso Adecuado de la Fuerza</h2>
+        <div class="unit-meta">
+          <span class="unit-tag tag-gold">16 horas</span>
+          <span class="unit-tag tag-teal">Protocolos INPEC</span>
+          <span class="unit-tag tag-blue">ONU · Principios Básicos 1990</span>
+        </div>
+
+        <!-- Video M2 - Enlace directo a YouTube -->
+        <figure style="margin-bottom: 1.5rem; border-radius: var(--r-xl); overflow: hidden; border: 1px solid rgba(212,160,23,0.4);">
+          <div style="position: relative;">
+            <img src="img/inpec_video_banner02.png" alt="Uso de la Fuerza - Video educativo INPEC" style="width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover;">
+            <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.42); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+              <a href="https://youtu.be/YG7jZjDdaTc" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube: Principios y protocolos del uso de la fuerza" style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-decoration: none; cursor: pointer;">
+                <div style="width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--c-gold), #a87b0c); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #000; box-shadow: 0 0 28px rgba(212,160,23,0.7); padding-left: 5px; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">▶</div>
+                <span style="font-family: var(--f-mono); font-size: 0.85rem; font-weight: 700; color: var(--c-white); background: rgba(11,26,50,0.92); padding: 0.55rem 1.4rem; border-radius: var(--r-full); border: 1px solid var(--c-gold); letter-spacing: 0.05em; box-shadow: 0 4px 15px rgba(0,0,0,0.6);">🎬 VER EN YOUTUBE</span>
+              </a>
+            </div>
+          </div>
+          <figcaption style="background: rgba(11,26,50,0.95); color: rgba(255,255,255,0.75); font-size: 0.75rem; padding: 0.6rem 1rem; text-align: left; border-top: 1px solid rgba(212,160,23,0.3); font-family: var(--f-body); line-height: 1.4;">
+            <strong>Citación APA:</strong> INPEC Colombia. (2026). <em>Principios y protocolos del uso de la fuerza</em> [Archivo de vídeo]. YouTube. Recuperado de <a href="https://youtu.be/YG7jZjDdaTc" style="color: var(--c-gold); text-decoration: none;">https://youtu.be/YG7jZjDdaTc</a>
+          </figcaption>
+        </figure>
+
+        <!-- Descripción del Video M2 -->
+        <details open style="margin-bottom:1.5rem;background:rgba(27,58,107,.15);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:1rem 1.25rem">
+          <summary style="cursor:pointer;font-weight:700;font-size:.9rem;color:var(--c-gold)">📝 Descripción y Resumen del Video</summary>
+          <div style="margin-top:.75rem;font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.85)">
+            <p><strong>Título:</strong> <em>Uso Adecuado de la Fuerza — Principios y Protocolos para el Personal INPEC</em></p>
+            <p style="margin-top:0.5rem"><strong>Resumen Ejecutivo:</strong> Este video expone los principios básicos que rigen el uso de la fuerza en contextos penitenciarios, conforme a la normativa colombiana y los estándares internacionales de la ONU (1990). Es material de referencia obligatorio para todo el personal operativo del INPEC.</p>
+            <p style="margin-top:0.5rem"><strong>Puntos Clave Explicados en el Video:</strong></p>
+            <ul style="margin-left:1.5rem;margin-bottom:1rem;">
+              <li><strong>Principio de Legalidad:</strong> Solo se permite el uso de la fuerza cuando está expresamente autorizado por la Ley 65/93 y el reglamento institucional.</li>
+              <li><strong>Principio de Necesidad:</strong> Debe emplearse únicamente cuando no exista otra alternativa menos lesiva para controlar la situación.</li>
+              <li><strong>Principio de Proporcionalidad:</strong> El nivel de fuerza usado debe ser equivalente a la amenaza real y actual, nunca excesivo.</li>
+              <li><strong>Principio de Humanidad:</strong> Aun en el uso legítimo de la fuerza, la dignidad del detenido debe preservarse en todo momento.</li>
+              <li><strong>Escala progresiva:</strong> Desde la comunicación verbal hasta, en casos excepcionales, la fuerza letal — siempre como último recurso.</li>
+            </ul>
+            <p><em>* Presta atención a los ejemplos de situaciones reales presentados en el video, ya que serán evaluados en el Quiz del Módulo 2.</em></p>
+          </div>
+        </details>
+
+        <div class="content-body">
+          <h3>Cuatro principios fundamentales (ONU 1990)</h3>
+
+          <div class="callout callout-warn">
+            <div class="callout-icon" aria-hidden="true">📜</div>
+            <div class="callout-body">
+              <div class="callout-title">Principio 1 — Legalidad</div>
+              <div class="callout-text">El uso de la fuerza solo es válido cuando está expresamente autorizado por la Ley 65/93, el reglamento interno del INPEC y los principios básicos de la ONU. <strong>Ninguna orden verbal, presión de compañeros o costumbre institucional puede autorizar el uso de fuerza ilegal.</strong></div>
+            </div>
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-icon" aria-hidden="true">🎯</div>
+            <div class="callout-body">
+              <div class="callout-title">Principio 2 — Necesidad</div>
+              <div class="callout-text">Debe utilizarse <strong>solo cuando sea estrictamente necesario</strong> y no existan medios menos lesivos para alcanzar el objetivo legítimo. Siempre se debe intentar primero la comunicación verbal, la negociación y los medios no coercitivos.</div>
+            </div>
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-icon" aria-hidden="true">⚖️</div>
+            <div class="callout-body">
+              <div class="callout-title">Principio 3 — Proporcionalidad</div>
+              <div class="callout-text">La fuerza utilizada debe ser <strong>proporcional a la amenaza real y actual</strong>. No se puede usar fuerza letal para contener una riña menor. El nivel de respuesta nunca puede superar el nivel de la amenaza.</div>
+            </div>
+          </div>
+          <div class="callout callout-tip">
+            <div class="callout-icon" aria-hidden="true">🤝</div>
+            <div class="callout-body">
+              <div class="callout-title">Principio 4 — Humanidad</div>
+              <div class="callout-text">Aun en el uso de la fuerza legítima, <strong>la dignidad del detenido debe preservarse</strong>. Se debe minimizar el daño, brindar atención médica inmediata al lesionado y documentar el incidente completo.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infografía: Escala progresiva -->
+        <div class="infografia" role="figure" aria-label="Infografía: Escala progresiva del uso de la fuerza INPEC">
+          <div class="info-title">Escala Progresiva del Uso de la Fuerza</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div style="display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:rgba(14,159,122,.1);border:1px solid rgba(14,159,122,.3);border-radius:var(--r-md)">
+              <span style="font-size:1.5rem;width:40px;text-align:center">🗣️</span>
+              <div><strong style="color:var(--c-teal-lt)">Nivel 1 – Presencia y comunicación</strong><br><span style="font-size:.82rem;color:rgba(255,255,255,.7)">Contacto visual, voz firme y calmada, diálogo, negociación. Siempre primer recurso.</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.2);border-radius:var(--r-md)">
+              <span style="font-size:1.5rem;width:40px;text-align:center">✋</span>
+              <div><strong style="color:var(--c-gold)">Nivel 2 – Control físico suave</strong><br><span style="font-size:.82rem;color:rgba(255,255,255,.7)">Acompañamiento, guía por el brazo, técnicas de control sin lesión. Ante resistencia pasiva.</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:rgba(225,112,85,.1);border:1px solid rgba(225,112,85,.25);border-radius:var(--r-md)">
+              <span style="font-size:1.5rem;width:40px;text-align:center">🤼</span>
+              <div><strong style="color:var(--c-amber)">Nivel 3 – Control físico fuerte</strong><br><span style="font-size:.82rem;color:rgba(255,255,255,.7)">Técnicas de inmovilización, reducción al suelo. Ante resistencia activa. Con equipo de apoyo.</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:rgba(214,48,49,.1);border:1px solid rgba(214,48,49,.25);border-radius:var(--r-md)">
+              <span style="font-size:1.5rem;width:40px;text-align:center">⚡</span>
+              <div><strong style="color:var(--c-red-lt)">Nivel 4 – Armas menos letales</strong><br><span style="font-size:.82rem;color:rgba(255,255,255,.7)">Gas OC, tonfas, escudos. Solo ante agresión física grave con riesgo de lesión severa.</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:rgba(214,48,49,.18);border:1px solid rgba(214,48,49,.4);border-radius:var(--r-md)">
+              <span style="font-size:1.5rem;width:40px;text-align:center">⚠️</span>
+              <div><strong style="color:#ff4444">Nivel 5 – Fuerza letal (excepcional)</strong><br><span style="font-size:.82rem;color:rgba(255,255,255,.7)">Arma de fuego. Únicamente ante amenaza inminente de muerte o lesión grave. Último recurso absoluto.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-nav">
+          <button class="content-prev" onclick="goTo('screen-dashboard')" aria-label="Volver al inicio">← Inicio</button>
+          <button class="content-next" onclick="nextSection('2-1','2-2')" aria-label="Siguiente unidad">Documentación →</button>
+        </div>
+      </div><!-- /cs-2-1 -->
+
+      <!-- ── CONTENIDO M2: UNIDAD 2.2 ── -->
+      <div class="content-section" id="cs-2-2">
+        <div class="breadcrumb">Módulo 2 › <span>2.2 Documentación de incidentes</span></div>
+        <div class="unit-eyebrow">// Unidad 2.2</div>
+        <h2 class="unit-title">Documentación y Reporte de Incidentes</h2>
+        <div class="unit-meta">
+          <span class="unit-tag tag-gold">Procedimiento</span>
+          <span class="unit-tag tag-teal">Formularios oficiales</span>
+        </div>
+
+        <div class="content-body">
+          <h3>Obligación de documentar</h3>
+          <p>Cada uso de la fuerza, sin importar su nivel, <strong>debe ser documentado dentro de las dos horas siguientes</strong> al incidente. La omisión de reporte puede constituir falta disciplinaria grave.</p>
+
+          <h4>Formulario de Reporte de Uso de Fuerza (FUF-001 INPEC)</h4>
+          <ul>
+            <li><strong>Fecha, hora exacta y lugar:</strong> Patio, pasillo, celda, número</li>
+            <li><strong>Datos del PPL involucrado:</strong> Nombre completo, número de sindicado/condenado</li>
+            <li><strong>Descripción cronológica:</strong> Qué ocurrió, en qué secuencia, minuto a minuto</li>
+            <li><strong>Nivel de fuerza utilizado:</strong> Especificar exactamente qué medida se empleó</li>
+            <li><strong>Justificación:</strong> Por qué fue necesario ese nivel de fuerza</li>
+            <li><strong>Testigos:</strong> Nombres y cargos de funcionarios presentes</li>
+            <li><strong>Estado del PPL post-incidente:</strong> Lesiones observadas, atención médica brindada</li>
+            <li><strong>Firma del funcionario y del supervisor inmediato</strong></li>
+          </ul>
+
+          <div class="callout callout-warn">
+            <div class="callout-icon" aria-hidden="true">⚠️</div>
+            <div class="callout-body">
+              <div class="callout-title">Atención médica obligatoria</div>
+              <div class="callout-text">Después de cualquier uso de fuerza que pueda haber causado lesión, se debe solicitar valoración médica para el PPL. <strong>Documentar la solicitud y la respuesta del área médica.</strong> Esto protege tanto al PPL como al funcionario.</div>
+            </div>
+          </div>
+
+          <h3>Cadena de reporte</h3>
+          <ul>
+            <li>Funcionario → Supervisor de turno (≤ 2 horas)</li>
+            <li>Supervisor → Director del centro penitenciario (≤ 24 horas)</li>
+            <li>Director → Dirección Regional INPEC (si hay lesiones)</li>
+            <li>Dirección Regional → Dirección General (si hay muerte o lesión grave)</li>
+            <li>Dirección General → Procuraduría + Defensoría del Pueblo (si corresponde)</li>
+          </ul>
+        </div>
+
+        <div class="content-nav">
+          <button class="content-prev" onclick="prevSection('2-2','2-1')" aria-label="Anterior">← Anterior</button>
+          <button class="content-next" onclick="goToActivity(2)" aria-label="Actividad">Árbol de decisiones →</button>
+        </div>
+      </div><!-- /cs-2-2 -->
+
+      <!-- ── CONTENIDO M3: UNIDAD 3.1 ── -->
+      <div class="content-section" id="cs-3-1">
+        <div class="breadcrumb">Módulo 3 › <span>3.1 Procedimientos institucionales</span></div>
+        <div class="unit-eyebrow">// Unidad 3.1</div>
+        <h2 class="unit-title">Procedimientos Institucionales del INPEC</h2>
+        <div class="unit-meta">
+          <span class="unit-tag tag-gold">12 horas</span>
+          <span class="unit-tag tag-teal">Manual INPEC vigente</span>
+          <span class="unit-tag tag-blue">Evaluación final</span>
+        </div>
+
+        <!-- Video M3 - Enlace directo a YouTube -->
+        <figure style="margin-bottom: 1.5rem; border-radius: var(--r-xl); overflow: hidden; border: 1px solid rgba(212,160,23,0.4);">
+          <div style="position: relative;">
+            <img src="img/inpec_video_banner03.png" alt="Procedimientos Institucionales - Video educativo INPEC" style="width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover;">
+            <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.42); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+              <a href="https://youtu.be/gTP0Msr3-H8" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube: Procedimientos institucionales INPEC" style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-decoration: none; cursor: pointer;">
+                <div style="width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--c-gold), #a87b0c); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #000; box-shadow: 0 0 28px rgba(212,160,23,0.7); padding-left: 5px; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">▶</div>
+                <span style="font-family: var(--f-mono); font-size: 0.85rem; font-weight: 700; color: var(--c-white); background: rgba(11,26,50,0.92); padding: 0.55rem 1.4rem; border-radius: var(--r-full); border: 1px solid var(--c-gold); letter-spacing: 0.05em; box-shadow: 0 4px 15px rgba(0,0,0,0.6);">🎬 VER EN YOUTUBE</span>
+              </a>
+            </div>
+          </div>
+          <figcaption style="background: rgba(11,26,50,0.95); color: rgba(255,255,255,0.75); font-size: 0.75rem; padding: 0.6rem 1rem; text-align: left; border-top: 1px solid rgba(212,160,23,0.3); font-family: var(--f-body); line-height: 1.4;">
+            <strong>Citación APA:</strong> INPEC Colombia. (2026). <em>Procedimientos institucionales INPEC</em> [Archivo de vídeo]. YouTube. Recuperado de <a href="https://youtu.be/gTP0Msr3-H8" style="color: var(--c-gold); text-decoration: none;">https://youtu.be/gTP0Msr3-H8</a>
+          </figcaption>
+        </figure>
+
+        <!-- Descripción del Video M3 -->
+        <details open style="margin-bottom:1.5rem;background:rgba(27,58,107,.15);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:1rem 1.25rem">
+          <summary style="cursor:pointer;font-weight:700;font-size:.9rem;color:var(--c-gold)">📝 Descripción y Resumen del Video</summary>
+          <div style="margin-top:.75rem;font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.85)">
+            <p><strong>Título:</strong> <em>Procedimientos Institucionales del INPEC — Protocolos, PQRS y Coordinación</em></p>
+            <p style="margin-top:0.5rem"><strong>Resumen Ejecutivo:</strong> Este video presenta los procedimientos operativos esenciales del INPEC: desde el ingreso de personas privadas de la libertad (PPL) hasta la gestión correcta de Peticiones, Quejas, Reclamos y Sugerencias (PQRS). Es de consulta obligatoria para el personal administrativo y operativo.</p>
+            <p style="margin-top:0.5rem"><strong>Puntos Clave Explicados en el Video:</strong></p>
+            <ul style="margin-left:1.5rem;margin-bottom:1rem;">
+              <li><strong>Protocolo de Ingreso:</strong> Verificación judicial, registro biométrico, valoración médica inicial y asignación de celda.</li>
+              <li><strong>Cartilla de Derechos y Deberes:</strong> Obligación de entrega al PPL desde el primer momento del ingreso.</li>
+              <li><strong>Gestión de PQRS:</strong> Plazos legales, radicación, escalamiento y respuesta dentro de los 15 días hábiles.</li>
+              <li><strong>Tutela y Habeas Corpus:</strong> Términos improrrogables de 10 días y 36 horas respectivamente.</li>
+              <li><strong>Cadena de reporte:</strong> Funcionario → Supervisor → Director → Dirección Regional → Dirección General.</li>
+            </ul>
+            <p><em>* Los procedimientos y plazos presentados en este video hacen parte de la evaluación final del Módulo 3.</em></p>
+          </div>
+        </details>
+
+        <div class="content-body">
+          <h3>Protocolo de recepción e ingreso de PPL</h3>
+          <ul>
+            <li><strong>Paso 1 – Verificación judicial:</strong> Confirmar orden de captura o boleta de detención vigente</li>
+            <li><strong>Paso 2 – Registro de ingreso:</strong> Datos biométricos, fotografía, ficha médica inicial</li>
+            <li><strong>Paso 3 – Requisa de ingreso:</strong> Procedimiento estandarizado, con testigos y registro</li>
+            <li><strong>Paso 4 – Valoración médica:</strong> Obligatoria en las primeras 24 horas</li>
+            <li><strong>Paso 5 – Asignación de celda:</strong> Según clasificación y cupo disponible</li>
+            <li><strong>Paso 6 – Información de derechos:</strong> Entregar cartilla de derechos y deberes al PPL</li>
+          </ul>
+
+          <h3>Gestión de PQRS (Peticiones, Quejas, Reclamos y Sugerencias)</h3>
+          <p>Todo funcionario tiene la obligación de <strong>recibir, orientar y encaminar</strong> cualquier PQRS presentada por un PPL o su familia. Los plazos son:</p>
+          <ul>
+            <li><strong>Petición de interés particular:</strong> 15 días hábiles</li>
+            <li><strong>Petición de interés general:</strong> 15 días hábiles</li>
+            <li><strong>Queja o reclamo:</strong> 15 días hábiles</li>
+            <li><strong>Tutela:</strong> 10 días calendario (improrrogable)</li>
+            <li><strong>Habeas corpus:</strong> 36 horas (improrrogable)</li>
+          </ul>
+
+          <div class="callout callout-tip">
+            <div class="callout-icon" aria-hidden="true">🤝</div>
+            <div class="callout-body">
+              <div class="callout-title">Coordinación interinstitucional</div>
+              <div class="callout-text">El INPEC coordina con: <strong>Defensoría del Pueblo</strong> (visitas de inspección, orientación jurídica), <strong>ICBF</strong> (menores hijos de PPL), <strong>Fiscalía General</strong> (diligencias judiciales), <strong>Ministerio de Justicia</strong> (políticas penitenciarias) y <strong>Cruz Roja Colombiana</strong> (asistencia humanitaria).</div>
+            </div>
+          </div>
+
+          <h3>Ética del servidor público penitenciario</h3>
+          <ul>
+            <li>Actuar con imparcialidad, sin discriminación por raza, género, religión o delito cometido</li>
+            <li>No aceptar beneficios, dádivas o favores de PPL o sus familiares</li>
+            <li>Denunciar la corrupción, el abuso y las violaciones de DDHH</li>
+            <li>Mantener la confidencialidad de información reservada</li>
+            <li>Cuidar y mantener en buen estado los bienes institucionales</li>
+          </ul>
+        </div>
+
+        <div class="content-nav">
+          <button class="content-prev" onclick="goTo('screen-dashboard')" aria-label="Volver al inicio">← Inicio</button>
+          <button class="content-next" onclick="goToActivity(3)" aria-label="Actividad final">Actividad final →</button>
+        </div>
+      </div><!-- /cs-3-1 -->
+
+    </div><!-- /content-area -->
+  </div><!-- /module-layout -->
+</div><!-- /screen-module -->
+
+<!-- ═══════════════════════════════════════════
+     PANTALLA 4: ACTIVIDAD INTERACTIVA
+     ═══════════════════════════════════════════ -->
+<div id="screen-activity" class="screen">
+  <div id="nav-activity"></div>
+
+  <div class="module-layout" id="act-main">
+    <nav class="sidebar" aria-label="Navegación de actividad" id="activity-sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-mod-label" id="act-sb-label">MÓDULO 01</div>
+        <div class="sidebar-mod-title" id="act-sb-title">Práctica Interactiva</div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <ul class="sidebar-nav" role="list">
+        <li class="sidebar-item active" role="listitem" tabindex="0">
+          <span class="sidebar-icon" aria-hidden="true">✦</span> Actividad práctica
+        </li>
+        <li class="sidebar-item" role="listitem" tabindex="0" onclick="goToQuiz(currentModule)">
+          <span class="sidebar-icon" aria-hidden="true">📝</span> Ir a evaluación
+        </li>
+      </ul>
+    </nav>
+
+    <div class="content-area">
+      <!-- ACTIVIDAD MÓDULO 1: Drag & Drop -->
+      <div id="activity-m1" class="activity-wrap" style="display:none">
+        <div class="activity-header">
+          <div class="activity-badge" aria-label="Tipo: actividad interactiva">🎯 Actividad práctica · Módulo 1</div>
+          <h2 class="unit-title">Clasifica: ¿Restricción legítima o violación?</h2>
+          <p style="font-size:var(--t-sm);color:rgba(255,255,255,.75);margin-bottom:var(--sp-4)">
+            Arrastra cada situación a la columna correcta. Considera los principios de legalidad, necesidad y proporcionalidad.
+          </p>
+        </div>
+
+        <div class="dnd-mobile-hint" id="dnd-mobile-hint">
+          📱 <strong>En celular:</strong> Toca una situación para seleccionarla (se resaltará en dorado) y luego toca la zona de destino donde quieras colocarla.
+        </div>
+        <div class="dnd-container" id="dnd-container-1">
+          <div class="dnd-source">
+            <div class="dnd-source-title">// SITUACIONES (arrastrar)</div>
+            <div id="dnd-items" style="display:flex;flex-direction:column;gap:.5rem">
+              <div class="dnd-item" draggable="true" data-id="1" data-correct="restriction" tabindex="0" role="button" aria-label="Situación 1: Requisa de ingreso con protocolo">
+                <span class="dnd-item-handle" aria-hidden="true">⋮⋮</span>
+                Requisa estándar de ingreso con protocolo y testigos
+              </div>
+              <div class="dnd-item" draggable="true" data-id="2" data-correct="violation" tabindex="0" role="button" aria-label="Situación 2: Negar atención médica urgente">
+                <span class="dnd-item-handle" aria-hidden="true">⋮⋮</span>
+                Negar atención médica urgente como castigo por mal comportamiento
+              </div>
+              <div class="dnd-item" draggable="true" data-id="3" data-correct="restriction" tabindex="0" role="button" aria-label="Situación 3: Suspender visitas por requisa positiva">
+                <span class="dnd-item-handle" aria-hidden="true">⋮⋮</span>
+                Suspender visitas temporalmente por hallazgo de droga en requisa
+              </div>
+              <div class="dnd-item" draggable="true" data-id="4" data-correct="violation" tabindex="0" role="button" aria-label="Situación 4: Insultar internos">
+                <span class="dnd-item-handle" aria-hidden="true">⋮⋮</span>
+                Insultar y humillar a un interno frente a otros PPL
+              </div>
+              <div class="dnd-item" draggable="true" data-id="5" data-correct="restriction" tabindex="0" role="button" aria-label="Situación 5: Clasificación por peligrosidad">
+                <span class="dnd-item-handle" aria-hidden="true">⋮⋮</span>
+                Clasificar PPL en patio de alta seguridad según nivel de peligrosidad
+              </div>
+              <div class="dnd-item" draggable="true" data-id="6" data-correct="violation" tabindex="0" role="button" aria-label="Situación 6: Celda de castigo 30 días">
+                <span class="dnd-item-handle" aria-hidden="true">⋮⋮</span>
+                Encerrar en celda de aislamiento por 30 días sin proceso disciplinario
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1rem;flex:1">
+            <div class="dnd-col">
+              <div class="dnd-col-title col-restrictions">✅ Restricción Legítima</div>
+              <div class="dnd-drop-zone" id="zone-restriction" data-zone="restriction" role="region" aria-label="Zona: restricción legítima">
+                <p style="font-size:.8rem;color:var(--c-muted);text-align:center;margin:auto">Arrastra aquí las restricciones legítimas</p>
+              </div>
+            </div>
+            <div class="dnd-col">
+              <div class="dnd-col-title col-violations">❌ Violación de Derechos</div>
+              <div class="dnd-drop-zone" id="zone-violation" data-zone="violation" role="region" aria-label="Zona: violación de derechos">
+                <p style="font-size:.8rem;color:var(--c-muted);text-align:center;margin:auto">Arrastra aquí las violaciones</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+          <button class="btn btn-primary btn-sm" onclick="checkDnD(1)" aria-label="Verificar actividad">Verificar clasificación</button>
+          <button class="btn btn-outline btn-sm" onclick="resetDnD(1)" aria-label="Reiniciar actividad">Reiniciar</button>
+        </div>
+
+        <div id="dnd-feedback-1" style="display:none;margin-top:1.25rem"></div>
+
+        <div class="content-nav" style="margin-top:var(--sp-6)">
+          <button class="content-prev" onclick="goToModule(currentModule)" aria-label="Volver al contenido">← Contenido</button>
+          <button class="content-next" onclick="goToQuiz(currentModule)" aria-label="Ir a la evaluación">Ir a evaluación →</button>
+        </div>
+      </div>
+
+      <!-- ACTIVIDAD MÓDULO 2: Árbol de decisiones -->
+      <div id="activity-m2" class="activity-wrap" style="display:none">
+        <div class="activity-header">
+          <div class="activity-badge">🎯 Actividad práctica · Módulo 2</div>
+          <h2 class="unit-title">Árbol de Decisiones: ¿Cómo actúas?</h2>
+          <p style="font-size:var(--t-sm);color:rgba(255,255,255,.75);margin-bottom:var(--sp-4)">
+            Lee el escenario y selecciona la respuesta más adecuada según los principios aprendidos.
+          </p>
+        </div>
+
+        <div id="tree-step-1">
+          <div class="tree-scenario">
+            <div class="tree-scene-label">// ESCENARIO — Patio 2, 14:30 horas</div>
+            <p class="tree-scene-text">
+              Estás realizando ronda de supervisión en el Patio 2. Un PPL llamado <strong>Fabio Torres</strong> comienza a insultar a gritos a otro interno y a lanzar objetos pequeños (ropa, zapatos). No hay armas visibles. Otros internos se están acercando al área. El PPL se niega a obedecer la instrucción verbal de calmarse.
+            </p>
+            <strong style="font-size:.85rem;color:var(--c-gold);display:block;margin-bottom:1rem">¿Cuál es tu primera acción?</strong>
+            <div class="tree-options" role="radiogroup" aria-label="Opciones de respuesta">
+              <button class="tree-opt" onclick="answerTree(1,'a')" aria-label="Opción A">
+                <span class="tree-opt-letter" aria-hidden="true">A</span>
+                Utilizar inmediatamente el tonfa para inmovilizarlo y detener el conflicto rápidamente.
+              </button>
+              <button class="tree-opt" onclick="answerTree(1,'b')" aria-label="Opción B">
+                <span class="tree-opt-letter" aria-hidden="true">B</span>
+                Solicitar apoyo de más compañeros y continuar intentando comunicación verbal, mientras se despeja el área de otros internos.
+              </button>
+              <button class="tree-opt" onclick="answerTree(1,'c')" aria-label="Opción C">
+                <span class="tree-opt-letter" aria-hidden="true">C</span>
+                Ignorar la situación y continuar la ronda para no escalar el conflicto.
+              </button>
+              <button class="tree-opt" onclick="answerTree(1,'d')" aria-label="Opción D">
+                <span class="tree-opt-letter" aria-hidden="true">D</span>
+                Amenazar al PPL con sanciones disciplinarias si no se calla inmediatamente.
+              </button>
+            </div>
+            <div id="tree-fb-1"></div>
+          </div>
+        </div>
+
+        <div id="tree-step-2" style="display:none">
+          <div class="tree-scenario">
+            <div class="tree-scene-label">// CONTINUACIÓN — Situación escala</div>
+            <p class="tree-scene-text">
+              Llegaron dos compañeros de apoyo. A pesar de los intentos de comunicación durante 5 minutos, Fabio Torres toma un palo de escoba y amenaza con golpear a quien se acerque. Hay riesgo real de lesión grave para los funcionarios y otros internos.
+            </p>
+            <strong style="font-size:.85rem;color:var(--c-gold);display:block;margin-bottom:1rem">¿Cómo procedes ahora?</strong>
+            <div class="tree-options" role="radiogroup" aria-label="Opciones de respuesta">
+              <button class="tree-opt" onclick="answerTree(2,'a')" aria-label="Opción A">
+                <span class="tree-opt-letter" aria-hidden="true">A</span>
+                Desenfundar el arma de fuego y apuntarle para intimidarlo.
+              </button>
+              <button class="tree-opt" onclick="answerTree(2,'b')" aria-label="Opción B">
+                <span class="tree-opt-letter" aria-hidden="true">B</span>
+                Aplicar control físico fuerte (nivel 3): inmovilización entre los tres funcionarios con técnicas aprobadas y, si no cede, gas OC (nivel 4). Brindar atención médica inmediata y documentar.
+              </button>
+              <button class="tree-opt" onclick="answerTree(2,'c')" aria-label="Opción C">
+                <span class="tree-opt-letter" aria-hidden="true">C</span>
+                Retirarse del área y dejar que la situación se resuelva sola entre los internos.
+              </button>
+            </div>
+            <div id="tree-fb-2"></div>
+          </div>
+        </div>
+
+        <div id="tree-final" style="display:none">
+          <div class="feedback-box ok">
+            <div class="feedback-icon">🏆</div>
+            <div class="feedback-text">
+              <strong>¡Actividad completada exitosamente!</strong><br>
+              Tomaste las decisiones correctas en ambos escenarios. Aplicaste correctamente la escala progresiva del uso de la fuerza: comunicación verbal primero, luego apoyo, luego control físico progresivo según la amenaza real. Siempre documentar.
+            </div>
+          </div>
+          <div class="content-nav" style="margin-top:1.5rem">
+            <button class="content-prev" onclick="goToModule(2)" aria-label="Volver al contenido">← Contenido</button>
+            <button class="content-next" onclick="goToQuiz(2)" aria-label="Ir a la evaluación">Ir a evaluación →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVIDAD MÓDULO 3: Simulación -->
+      <div id="activity-m3" class="activity-wrap" style="display:none">
+        <div class="activity-header">
+          <div class="activity-badge">🎯 Actividad práctica · Módulo 3</div>
+          <h2 class="unit-title">Simulación: Manejo de una PQRS</h2>
+          <p style="font-size:var(--t-sm);color:rgba(255,255,255,.75);margin-bottom:var(--sp-4)">
+            Aplica el procedimiento correcto para gestionar la siguiente petición.
+          </p>
+        </div>
+
+        <div class="tree-scenario">
+          <div class="tree-scene-label">// CASO — Ventanilla de atención, 10:00 am</div>
+          <p class="tree-scene-text">
+            María, familiar de un PPL del centro penitenciario, se presenta llorando. Dice que su esposo lleva 3 semanas sin recibir su medicamento para la presión arterial. El médico del centro lo formuló pero no lo han suministrado. Ha intentado hablar con el enfermero dos veces sin respuesta.
+          </p>
+          <strong style="font-size:.85rem;color:var(--c-gold);display:block;margin-bottom:1rem">¿Cuál es el procedimiento correcto?</strong>
+          <div class="tree-options" role="radiogroup">
+            <button class="tree-opt" onclick="answerPQRS('a')" aria-label="Opción A">
+              <span class="tree-opt-letter" aria-hidden="true">A</span>
+              Decirle que regrese otro día porque no es el encargado de salud.
+            </button>
+            <button class="tree-opt" onclick="answerPQRS('b')" aria-label="Opción B">
+              <span class="tree-opt-letter" aria-hidden="true">B</span>
+              Recibir la queja por escrito, asignar número de radicado, escalar urgentemente al área médica y al director, e informarle a María el plazo de respuesta (15 días hábiles) y el número de radicado.
+            </button>
+            <button class="tree-opt" onclick="answerPQRS('c')" aria-label="Opción C">
+              <span class="tree-opt-letter" aria-hidden="true">C</span>
+              Darle el número de teléfono de la Defensoría del Pueblo y que ella lo solucione.
+            </button>
+          </div>
+          <div id="pqrs-feedback"></div>
+        </div>
+
+        <div id="pqrs-next" style="display:none">
+          <div class="content-nav" style="margin-top:1.5rem">
+            <button class="content-prev" onclick="goToModule(3)">← Contenido</button>
+            <button class="content-next" onclick="goToQuiz(3)">Ir a evaluación final →</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-area actividad -->
+  </div><!-- /module-layout actividad -->
+</div><!-- /screen-activity -->
+
+<!-- ═══════════════════════════════════════════
+     PANTALLA 5: EVALUACIÓN
+     ═══════════════════════════════════════════ -->
+<div id="screen-quiz" class="screen">
+  <div id="nav-quiz"></div>
+
+  <div class="module-layout">
+    <nav class="sidebar" aria-label="Información de la evaluación">
+      <div class="sidebar-head">
+        <div class="sidebar-mod-label" id="quiz-sb-label">EVALUACIÓN</div>
+        <div class="sidebar-mod-title" id="quiz-sb-title">Módulo 1</div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div style="padding:var(--sp-4) var(--sp-5)">
+        <p style="font-size:.82rem;color:var(--c-muted);line-height:1.6">Responde todas las preguntas. Se requiere <strong style="color:var(--c-gold)">70%</strong> para aprobar.</p>
+        <p style="font-size:.82rem;color:var(--c-muted);margin-top:.75rem">Sin límite de tiempo. Puedes revisar el contenido antes de responder.</p>
+      </div>
+    </nav>
+
+    <div class="content-area">
+      <div id="quiz-question-area" class="quiz-wrap">
+        <div class="quiz-header">
+          <div class="quiz-progress-bar" role="progressbar" aria-label="Progreso de la evaluación" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="quiz-progress-fill" id="quiz-prog-fill"></div>
+          </div>
+          <div class="quiz-meta">
+            <span id="quiz-q-counter">Pregunta 1 de 8</span>
+            <span id="quiz-module-label" style="color:var(--c-gold)">Módulo 1</span>
+          </div>
+        </div>
+
+        <div class="quiz-question-card" id="quiz-card">
+          <div class="quiz-q-num" id="quiz-num">Pregunta 1 de 8</div>
+          <div class="quiz-q-text" id="quiz-text">¿Qué establece el artículo 10 del Pacto Internacional de Derechos Civiles y Políticos respecto a las personas privadas de libertad?</div>
+          <div class="quiz-options" id="quiz-opts" role="radiogroup" aria-label="Opciones de respuesta"></div>
+          <div class="quiz-explain" id="quiz-explain"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-outline btn-sm" id="btn-quiz-skip" onclick="skipQuestion()" aria-label="Omitir pregunta">Omitir</button>
+          <button class="btn btn-primary btn-sm" id="btn-quiz-confirm" onclick="confirmAnswer()" aria-label="Confirmar respuesta" disabled>Confirmar</button>
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div id="quiz-results" style="display:none" class="quiz-wrap">
+        <div class="result-card" role="main" aria-labelledby="result-title">
+          <div class="result-badge" id="result-badge" aria-hidden="true"></div>
+          <div class="result-score" id="result-score"></div>
+          <div class="result-label" id="result-label"></div>
+          <h2 id="result-title" style="font-family:var(--f-display);font-size:var(--t-xl);margin-bottom:.5rem"></h2>
+          <p class="result-msg" id="result-msg"></p>
+          <div class="result-stats">
+            <div class="rs-item">
+              <div class="rs-n c" id="res-correct">0</div>
+              <div class="rs-l">Correctas</div>
+            </div>
+            <div class="rs-item">
+              <div class="rs-n w" id="res-wrong">0</div>
+              <div class="rs-l">Incorrectas</div>
+            </div>
+            <div class="rs-item">
+              <div class="rs-n" style="color:var(--c-gold)" id="res-pct">0%</div>
+              <div class="rs-l">Puntaje</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" id="btn-retry" onclick="retryQuiz()" aria-label="Reintentar evaluación">Reintentar</button>
+            <button class="btn btn-teal btn-sm" id="btn-next-module" onclick="goNextModule()" aria-label="Siguiente módulo o certificado">Continuar →</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /content-area quiz -->
+  </div><!-- /module-layout quiz -->
+</div><!-- /screen-quiz -->
+
+<!-- ═══════════════════════════════════════════
+     PANTALLA 6: CERTIFICADO
+     ═══════════════════════════════════════════ -->
+<div id="screen-cert" class="screen" role="main">
+  <div id="nav-cert"></div>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <div class="cert-wrap">
+    <div class="cert-card" id="cert-card-element" role="figure" aria-label="Certificado institucional INPEC de aprobaci&#243;n">
+
+      <div class="cert-security-pattern" aria-hidden="true"></div>
+      <div class="cert-watermark" aria-hidden="true">&#9878;</div>
+      <div class="cert-inner-border" aria-hidden="true"></div>
+      <div class="cert-corner tl" aria-hidden="true"></div>
+      <div class="cert-corner tr" aria-hidden="true"></div>
+      <div class="cert-corner bl" aria-hidden="true"></div>
+      <div class="cert-corner br" aria-hidden="true"></div>
+
+      <!-- ENCABEZADO INSTITUCIONAL -->
+      <div class="cert-header">
+        <div class="cert-emblem-row" aria-hidden="true">
+          <div class="cert-emblem">&#127963;</div>
+          <div class="cert-header-text">
+            <div class="cert-republic">REP&#218;BLICA DE COLOMBIA &middot; MINISTERIO DE JUSTICIA Y DEL DERECHO</div>
+            <div class="cert-institution">INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO &mdash; INPEC</div>
+            <div class="cert-institution-sub">DIRECCI&#211;N ESCUELA PENITENCIARIA NACIONAL</div>
+          </div>
+          <div class="cert-emblem">&#9878;</div>
+        </div>
+        <div class="cert-header-divider" aria-hidden="true">
+          <div class="cert-divider-line"></div>
+          <div class="cert-divider-diamond">&#9670;</div>
+          <div class="cert-divider-line"></div>
+        </div>
+      </div>
+
+      <!-- T&#205;TULO PRINCIPAL -->
+      <div class="cert-title-block">
+        <div class="cert-title-main">CERTIFICADO DE APROBACI&#211;N</div>
+        <div class="cert-title-sub">Objeto Virtual de Aprendizaje &middot; Versi&#243;n 2026</div>
+      </div>
+
+      <!-- NOMBRE DEL PARTICIPANTE -->
+      <div class="cert-main-body">
+        <div class="cert-se-certifica">Se certifica con orgullo que</div>
+        <div class="cert-nombre" id="cert-nombre" aria-label="Nombre del participante">Carlos Alberto Garc&#237;a Mora</div>
+        <div class="cert-cedula" id="cert-cedula">C.C. 1018423912</div>
+        <div class="cert-separator" aria-hidden="true">
+          <div class="cert-sep-line"></div>
+          <span class="cert-sep-ornament">&#10022;</span>
+          <div class="cert-sep-line"></div>
+        </div>
+        <div class="cert-logro">ha completado satisfactoriamente el programa de capacitaci&#243;n institucional</div>
+        <div class="cert-curso-nombre">DERECHOS HUMANOS Y USO DE LA FUERZA</div>
+        <div class="cert-curso-sub">Escuela Penitenciaria Nacional &middot; INPEC &middot; Colombia &middot; 2026</div>
+      </div>
+
+      <!-- ESTAD&#205;STICAS -->
+      <div class="cert-stats-row" role="list">
+        <div class="cert-stat-box" role="listitem">
+          <div class="cert-stat-n">40</div>
+          <div class="cert-stat-u">horas</div>
+          <div class="cert-stat-l">Intensidad horaria</div>
+        </div>
+        <div class="cert-stat-divider" aria-hidden="true">&#9672;</div>
+        <div class="cert-stat-box" role="listitem">
+          <div class="cert-stat-n" id="cert-score-display">92</div>
+          <div class="cert-stat-u">%</div>
+          <div class="cert-stat-l">Puntaje obtenido</div>
+        </div>
+        <div class="cert-stat-divider" aria-hidden="true">&#9672;</div>
+        <div class="cert-stat-box" role="listitem">
+          <div class="cert-stat-n" id="cert-date">JUL.</div>
+          <div class="cert-stat-u">2026</div>
+          <div class="cert-stat-l">Fecha de expedici&#243;n</div>
+        </div>
+        <div class="cert-stat-divider" aria-hidden="true">&#9672;</div>
+        <div class="cert-stat-box" role="listitem">
+          <div class="cert-stat-n" style="color:#4ade80;font-size:1.5rem">&#10003;</div>
+          <div class="cert-stat-u">&nbsp;</div>
+          <div class="cert-stat-l">Estado: Aprobado</div>
+        </div>
+      </div>
+
+      <!-- FIRMAS -->
+      <div class="cert-firmas-section">
+        <div class="cert-firma-block">
+          <div class="cert-firma-sig" aria-hidden="true">
+            <img src="img/firma1.png" alt="Firma Director General" style="width: 140px; margin-bottom: -10px; opacity: 0.9;">
+          </div>
+          <div class="cert-firma-line"></div>
+          <div class="cert-firma-nombre">BG. (R) MANUEL ENRIQUE P&#201;REZ</div>
+          <div class="cert-firma-cargo">Director General del INPEC</div>
+        </div>
+
+        <div class="cert-sello-central" aria-label="Sello institucional INPEC" role="img">
+          <div class="cert-sello-outer">
+            <div class="cert-sello-inner">
+              <div class="cert-sello-icon">&#9878;</div>
+              <div class="cert-sello-text">INPEC &middot; OFICIAL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-firma-block">
+          <div class="cert-firma-sig" aria-hidden="true">
+            <img src="img/firma2.png" alt="Firma Directora Escuela" style="width: 140px; margin-bottom: -10px; opacity: 0.9;">
+          </div>
+          <div class="cert-firma-line"></div>
+          <div class="cert-firma-nombre">DRA. CAROLINA MENDOZA SILVA</div>
+          <div class="cert-firma-cargo">Directora Escuela Penitenciaria Nacional</div>
+        </div>
+      </div>
+
+      <!-- PIE DE SEGURIDAD -->
+      <div class="cert-footer">
+        <div class="cert-qr-box" aria-label="C&#243;digo QR de verificaci&#243;n">
+          <svg viewBox="0 0 60 60" width="56" height="56" aria-hidden="true">
+            <rect width="60" height="60" fill="white"/>
+            <rect x="2" y="2" width="18" height="18" fill="none" stroke="#071525" stroke-width="2"/>
+            <rect x="5" y="5" width="12" height="12" fill="#071525"/>
+            <rect x="40" y="2" width="18" height="18" fill="none" stroke="#071525" stroke-width="2"/>
+            <rect x="43" y="5" width="12" height="12" fill="#071525"/>
+            <rect x="2" y="40" width="18" height="18" fill="none" stroke="#071525" stroke-width="2"/>
+            <rect x="5" y="43" width="12" height="12" fill="#071525"/>
+            <rect x="25" y="2" width="4" height="4" fill="#071525"/>
+            <rect x="31" y="8" width="4" height="4" fill="#071525"/>
+            <rect x="25" y="14" width="4" height="4" fill="#071525"/>
+            <rect x="25" y="25" width="4" height="4" fill="#071525"/>
+            <rect x="37" y="25" width="4" height="4" fill="#071525"/>
+            <rect x="43" y="25" width="4" height="4" fill="#071525"/>
+            <rect x="49" y="31" width="4" height="4" fill="#071525"/>
+            <rect x="25" y="37" width="4" height="4" fill="#071525"/>
+            <rect x="43" y="43" width="4" height="4" fill="#071525"/>
+            <rect x="49" y="49" width="4" height="4" fill="#071525"/>
+            <rect x="2" y="25" width="4" height="4" fill="#071525"/>
+            <rect x="14" y="31" width="4" height="4" fill="#071525"/>
+          </svg>
+          <div class="cert-qr-label">Verificar en:<br>epn.inpec.gov.co</div>
+        </div>
+
+        <div class="cert-footer-center">
+          <div class="cert-microtexto">Este certificado ha sido expedido conforme a los actos administrativos del INPEC, la Ley 65 de 1993 y la Ley 1709 de 2014. Su falsificaci&#243;n o uso indebido est&#225; sancionado por el C&#243;digo Penal colombiano. Verify authenticity: epn.inpec.gov.co</div>
+        </div>
+
+        <div class="cert-codigo-box">
+          <div class="cert-codigo-label">C&#211;DIGO DE AUTENTICIDAD</div>
+          <div class="cert-codigo-val" id="cert-code">INPEC-2026-000001</div>
+          <div class="cert-codigo-label" style="margin-top:.25rem">N&#218;MERO CONSECUTIVO</div>
+          <div class="cert-codigo-consec">EPN-DDHH-00001</div>
+        </div>
+      </div>
+
+    </div><!-- /cert-card -->
+
+    <div class="cert-actions">
+      <button class="btn btn-primary" onclick="downloadCert()" aria-label="Descargar certificado en PDF" style="padding:0.9rem 2.4rem;font-size:1rem;box-shadow:0 0 24px rgba(212,160,23,.4)">
+        &#11015; Descargar Certificado PDF
+      </button>
+      <button class="btn btn-outline" onclick="goTo('screen-dashboard')" aria-label="Volver al inicio">&larr; Volver al inicio</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS MODULARES -->
+<script src="js/scorm.js"></script>
+<script src="js/activities.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
